@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أبرز النباتات الطبيعية في الإمارات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary-green: #2e8b57;
+  --light-green: #e9f5ee;
+  --accent-green: #4caf50;
+  --dark-text: #2c3e50;
+  --card-bg: #ffffff;
+  --card-shadow: rgba(0,0,0,0.15);
+  --error-red: #e57373;
+  --success-green: #81c784;
+}
+* { box-sizing:border-box; margin:0; padding:0; font-family:'Cairo', sans-serif; }
+body { min-height:100vh; display:flex; flex-direction:column; color:var(--dark-text);
+  background: linear-gradient(120deg, #a8e6cf, #dcedc1, #ffd3b6); background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite; transition: background 0.5s; }
+@keyframes gradientBG {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+nav { width:100%; background-color: var(--primary-green); color:white; padding:15px; position:sticky; top:0; z-index:1000; }
+nav h2 { text-align:center; margin-bottom:10px; font-size:1.5rem; animation:fadeDown 1s ease; }
+nav ul { list-style:none; display:flex; justify-content:center; gap:15px; flex-wrap:wrap; }
+nav ul li a { color:white; text-decoration:none; padding:8px 15px; border-radius:20px; transition:0.3s; display:block; font-size:1rem; }
+nav ul li a:hover { background-color: var(--accent-green); }
+@keyframes fadeDown { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+.fadeIn { animation:fadeDown 1s ease forwards; }
+main { flex:1; padding:20px; max-width:1200px; margin:0 auto; width:100%; }
+header { text-align:center; margin-bottom:30px; padding-top:10px; }
+header p { font-weight:bold; color:var(--primary-green); margin-bottom:5px; font-size:1.1rem; }
+header h1 { color: var(--primary-green); font-size:2.5rem; border-bottom: 3px solid var(--accent-green); display:inline-block; padding-bottom:5px; animation:fadeDown 1.5s ease; }
+header .class-info { font-size:1rem; color:#fff; background-color:#388e3c; display:inline-block; padding:5px 15px; border-radius:20px; margin-bottom:10px; }
+.start-game-btn { display:inline-block; margin:20px auto; padding:12px 25px; background-color: var(--accent-green); color:white; border:none; border-radius:25px; font-weight:bold; font-size:1.1rem; cursor:pointer; box-shadow:0 4px 8px rgba(0,0,0,0.2); transition:0.3s; }
+.start-game-btn:hover { background-color:#388e3c; transform:scale(1.05); box-shadow:0 6px 12px rgba(0,0,0,0.3); }
+.plants { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:30px; margin-bottom:50px; }
+.plant-card { background-color: var(--card-bg); border-radius:15px; box-shadow:0 8px 15px var(--card-shadow); overflow:hidden; display:flex; flex-direction:column; transition:0.3s; border:1px solid rgba(0,0,0,0.05); }
+.plant-card:hover { transform:translateY(-7px); box-shadow:0 12px 20px rgba(0,0,0,0.2); background-color:#f0f9f2; }
+.plant-card img { width:100%; height:220px; object-fit:cover; transition:0.3s; border-bottom:4px solid var(--accent-green); }
+.plant-card img:hover { transform:scale(1.05); }
+.plant-card h3 { padding:20px 15px 10px 15px; color: var(--primary-green); font-size:1.5rem; animation:fadeDown 1s ease; }
+.plant-card p { padding:0 15px 15px 15px; font-size:1rem; line-height:1.6; color:#555; }
+#backToTop { position:fixed; bottom:20px; right:20px; background-color:var(--accent-green); color:white; border:none; padding:12px 18px; border-radius:50px; cursor:pointer; display:none; box-shadow:0 4px 8px rgba(0,0,0,0.2); transition:0.3s; z-index:1000; }
+#backToTop:hover { background-color:#388e3c; transform:scale(1.1); }
+footer { text-align:center; padding:25px; background-color: var(--primary-green); color:white; margin-top:50px; font-size:1rem; }
+@media (max-width:768px) { .plants { grid-template-columns:1fr; gap:20px; } main { padding:15px; } header h1 { font-size:2rem; } }
+</style>
+</head>
+<body>
+<div id="introPage" style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(120deg,#dcedc1,#a8e6cf,#ffd3b6); display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:2000;">
+  <h1 style="font-size:2.5rem;color:#2e8b57;margin-bottom:20px;">أبرز النباتات الإماراتية</h1>
+  <p style="color:#2c3e50;font-size:1.2rem;margin-bottom:30px;">صف تاسع أ / مدرسة الأقصى</p>
+  <button onclick="enterSite()" style="padding:15px 30px; font-size:1.2rem; border:none; border-radius:25px; background-color:#4caf50; color:white; cursor:pointer; box-shadow:0 4px 8px rgba(0,0,0,0.2);">ادخل الموقع 🌿</button>
+</div><nav>
+  <h2>النباتات الإماراتية</h2>
+  <ul>
+    <li><a href="#date-palm">نخيل التمر</a></li>
+    <li><a href="#ghaf-tree">شجرة الغاف</a></li>
+    <li><a href="#prickly-pear">التين الشوكي</a></li>
+    <li><a href="#aloe">الصبار</a></li>
+  </ul>
+</nav><main>
+  <header>
+    <p>تعرف على أشهر النباتات في الإمارات</p>
+    <h1>النباتات الطبيعية</h1>
+    <div class="class-info">صف تاسع أ</div>
+  </header>  <section class="plants">
+    <div class="plant-card" id="date-palm">
+      <img src="images/date-palm.jpg" alt="نخيل التمر">
+      <h3>نخيل التمر</h3>
+      <p>يعد نخيل التمر من أهم النباتات في الإمارات ويتميز بتحمل الظروف الصحراوية.</p>
+    </div>
+    <div class="plant-card" id="ghaf-tree">
+      <img src="images/ghaf-tree.jpg" alt="شجرة الغاف">
+      <h3>شجرة الغاف</h3>
+      <p>شجرة الغاف تعتبر رمز الاستدامة وتتحمل الجفاف والتربة المالحة.</p>
+    </div>
+    <div class="plant-card" id="prickly-pear">
+      <img src="images/prickly-pear.jpg" alt="التين الشوكي">
+      <h3>التين الشوكي</h3>
+      <p>نبات التحمل الشديد، يستخدم في الزينة والوقاية من التصحر.</p>
+    </div>
+    <div class="plant-card" id="aloe">
+      <img src="images/aloe.jpg" alt="الصبار">
+      <h3>الصبار</h3>
+      <p>الصبار من النباتات المقاومة للجفاف ويستخدم في الطب التقليدي والتجميل.</p>
+    </div>
+  </section>
+</main><button id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">⬆ أعلى الصفحة</button>
+
+<footer>
+  &copy; 2025 النباتات الإماراتية - جميع الحقوق محفوظة
+</footer><script>
+function enterSite() {
+  document.getElementById('introPage').style.display = 'none';
+}
+window.addEventListener('scroll', function() {
+  const btn = document.getElementById('backToTop');
+  if(window.scrollY > 300) btn.style.display = 'block';
+  else btn.style.display = 'none';
+});
+</script></body>
+</html>
